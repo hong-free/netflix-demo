@@ -7,7 +7,7 @@ import Navbar from "react-bootstrap/Navbar";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { Outlet, useNavigate } from "react-router-dom";
 import { useState } from "react";
-
+import { Link } from "react-router-dom";
 
 const AppLayout = () => {
   const [keyword, setKeyword] = useState("");
@@ -24,7 +24,7 @@ const AppLayout = () => {
         expand="lg"
         bg="dark"
         variant="dark"
-        style={{ marginBottom: "50px", }}
+        style={{ marginBottom: "50px" }}
       >
         <Container fluid>
           <Navbar.Brand href="#">
@@ -41,8 +41,12 @@ const AppLayout = () => {
               style={{ maxHeight: "100px" }}
               navbarScroll
             >
-              <Nav.Link  href="/" >Home</Nav.Link>
-              <Nav.Link href="movies">Movie</Nav.Link>
+              <Nav.Link as={Link} to="/">
+                Home
+              </Nav.Link>
+              <Nav.Link as={Link} to="/movies">
+                Movie
+              </Nav.Link>
             </Nav>
             <Form className="d-flex" onSubmit={searchByKeyword}>
               <Form.Control
